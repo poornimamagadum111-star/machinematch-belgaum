@@ -1,0 +1,992 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ivory: #f5f1e8;
+  --graphite: #202b2b;
+  --copper: #b85f3d;
+  --teal: #287c78;
+  --brass: #d6ad55;
+  --white: #ffffff;
+  --stone: #ded8cc;
+  --slate: #68716e;
+  --green: #397a58;
+  --warning: #a87522;
+  --red: #b84a42;
+  --shadow-soft: 0 18px 38px rgba(32, 43, 43, 0.08);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --container: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--graphite);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* MAIN LAYOUT */
+
+.app-shell {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.topbar {
+  max-width: var(--container);
+  margin: auto;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--graphite);
+  color: var(--brass);
+  font-weight: 800;
+}
+
+.brand-name {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.brand-subtitle {
+  color: var(--slate);
+  font-size: 0.8rem;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  color: var(--slate);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.nav a:hover {
+  color: var(--copper);
+}
+
+.nav-actions,
+.cta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button {
+  padding: 13px 20px;
+  font-weight: 700;
+}
+
+.primary-button {
+  background: var(--copper);
+  color: var(--white);
+  box-shadow: 0 8px 18px rgba(184, 95, 61, 0.16);
+}
+
+.primary-button:hover {
+  background: #9f4e32;
+}
+
+.secondary-button {
+  background: var(--white);
+  color: var(--graphite);
+  border: 1px solid var(--stone);
+}
+
+.ghost-button {
+  background: transparent;
+  color: var(--graphite);
+}
+
+/* HERO */
+
+.hero {
+  max-width: var(--container);
+  margin: 30px auto 80px;
+  padding: 55px 28px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.hero-copy {
+  max-width: 650px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  margin: 0 0 22px;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.hero-copy > p {
+  max-width: 590px;
+  color: var(--slate);
+  font-size: 1.08rem;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.mini-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.mini-steps div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.85rem;
+  color: var(--slate);
+}
+
+.mini-steps strong {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(40, 124, 120, 0.12);
+  color: var(--teal);
+}
+
+/* HERO PANEL */
+
+.hero-panel {
+  padding: 27px;
+  background: var(--graphite);
+  color: var(--white);
+  border-radius: 26px;
+  box-shadow: var(--shadow-soft);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e2dfd5;
+  font-size: 0.85rem;
+  margin-bottom: 22px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brass);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.metric-card {
+  padding: 19px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  border-radius: var(--radius-md);
+}
+
+.metric-value {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--brass);
+}
+
+.metric-label {
+  display: block;
+  margin-top: 6px;
+  color: #d1d5cf;
+  font-size: 0.78rem;
+}
+
+.match-card {
+  margin-top: 17px;
+  padding: 21px;
+  background: var(--ivory);
+  color: var(--graphite);
+  border-radius: var(--radius-md);
+}
+
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--slate);
+  font-size: 0.82rem;
+}
+
+.match-score {
+  color: var(--copper);
+  font-weight: 800;
+}
+
+.match-card h3 {
+  margin: 15px 0 10px;
+  font-family: 'Manrope', sans-serif;
+}
+
+.match-card ul,
+.factory-card ul {
+  padding-left: 20px;
+  color: var(--slate);
+  line-height: 1.9;
+  font-size: 0.88rem;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  padding: 85px 28px;
+  max-width: var(--container);
+  margin: auto;
+}
+
+.section-alt {
+  max-width: none;
+  background: #eee9df;
+}
+
+.section-alt > .section-heading,
+.section-alt > .timeline,
+.section-alt > .primary-button,
+.section-alt > .pilot-banner {
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 38px;
+}
+
+.section-heading h2,
+.pilot-banner h2 {
+  margin: 0 0 16px;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.section-heading p {
+  color: var(--slate);
+  line-height: 1.8;
+}
+
+.section-heading.narrow {
+  max-width: 650px;
+}
+
+/* FEATURES */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  padding: 30px;
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.feature-badge {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.badge-copper {
+  background: rgba(184, 95, 61, 0.12);
+  color: var(--copper);
+}
+
+.badge-teal {
+  background: rgba(40, 124, 120, 0.12);
+  color: var(--teal);
+}
+
+.badge-brass {
+  background: rgba(214, 173, 85, 0.18);
+  color: #94701f;
+}
+
+.feature-card h3,
+.timeline-item h3,
+.factory-card h3 {
+  font-family: 'Manrope', sans-serif;
+  margin: 0 0 12px;
+}
+
+.feature-card p,
+.timeline-item p {
+  color: var(--slate);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* BUYER TIMELINE */
+
+.timeline {
+  max-width: 760px;
+  margin: 35px auto;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--stone);
+}
+
+.timeline-item > span {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--white);
+  font-weight: 800;
+}
+
+/* FACTORY DIRECTORY */
+
+.factory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 35px 0;
+}
+
+.factory-card {
+  padding: 25px;
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.factory-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.factory-card h3 {
+  font-size: 1.08rem;
+}
+
+.factory-card p {
+  color: var(--slate);
+  font-size: 0.88rem;
+}
+
+.verify {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.needs-review {
+  background: rgba(214, 173, 85, 0.18);
+  color: #94701f;
+}
+
+.factory-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+  color: var(--slate);
+  font-size: 0.8rem;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-top: 1px solid var(--stone);
+  border-bottom: 1px solid var(--stone);
+  font-size: 0.85rem;
+}
+
+.score-row strong {
+  color: var(--copper);
+}
+
+/* PILOT */
+
+.pilot-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 42px;
+  background: var(--graphite);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+}
+
+.pilot-banner h2 {
+  max-width: 700px;
+  margin-bottom: 0;
+}
+
+/* FACTORY REGISTRATION PAGE */
+
+.factory-registration {
+  max-width: 760px;
+  margin: 55px auto;
+  padding: 38px;
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.registration-heading {
+  margin-bottom: 32px;
+}
+
+.registration-tag {
+  display: inline-block;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+
+.registration-heading h2 {
+  margin: 0 0 12px;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  color: var(--graphite);
+}
+
+.registration-heading p {
+  color: var(--slate);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.registration-section {
+  padding: 25px 0;
+  border-top: 1px solid var(--stone);
+}
+
+.registration-section h3 {
+  margin: 0 0 22px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.15rem;
+}
+
+.registration-form label {
+  display: block;
+  margin-bottom: 19px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--graphite);
+}
+
+.registration-form input {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  padding: 14px 15px;
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-sm);
+  background: #fcfbf8;
+  color: var(--graphite);
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+}
+
+.registration-form input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(40, 124, 120, 0.12);
+}
+
+.registration-form small {
+  display: block;
+  margin-top: 7px;
+  color: var(--slate);
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+.registration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.registration-note {
+  padding: 16px;
+  margin: 8px 0 22px;
+  background: rgba(214, 173, 85, 0.12);
+  border: 1px solid rgba(214, 173, 85, 0.35);
+  border-radius: var(--radius-sm);
+  color: var(--graphite);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.registration-submit {
+  width: 100%;
+  padding: 15px 20px;
+  background: var(--copper);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.registration-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.registration-message {
+  margin: 18px 0 0;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+
+.registration-message.success {
+  color: var(--green);
+  background: rgba(57, 122, 88, 0.1);
+}
+
+.registration-message.error {
+  color: var(--red);
+  background: rgba(184, 74, 66, 0.1);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .feature-grid,
+  .factory-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+  }
+
+  .nav-actions {
+    gap: 5px;
+  }
+
+  .nav-actions button {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    margin: 10px auto 40px;
+    padding: 35px 20px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-panel {
+    padding: 18px;
+  }
+
+  .metric-card {
+    padding: 14px;
+  }
+
+  .metric-value {
+    font-size: 1.4rem;
+  }
+
+  .mini-steps {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .feature-grid,
+  .factory-grid,
+  .registration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 55px 20px;
+  }
+
+  .pilot-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .factory-registration {
+    margin: 25px 10px;
+    padding: 23px 18px;
+  }
+}
+
+/* =========================================
+   MACHINEMATCH - BUYER ENQUIRY PAGE
+   ========================================= */
+
+.buyer-requirement {
+  width: 100%;
+  min-height: 100vh;
+  padding: 45px 24px 70px;
+  background: #f7f3eb;
+  color: #263238;
+  font-family: 'DM Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+.buyer-requirement *,
+.buyer-requirement *::before,
+.buyer-requirement *::after {
+  box-sizing: border-box;
+}
+
+/* Back button */
+.app-shell > .secondary-button {
+  margin: 16px 24px 0;
+}
+
+/* Page heading */
+.buyer-heading {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 30px;
+}
+
+.buyer-heading .registration-tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #167c78;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.buyer-heading h2 {
+  margin: 0 0 12px;
+  color: #263238;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(27px, 4vw, 38px);
+  line-height: 1.25;
+}
+
+.buyer-heading p {
+  max-width: 720px;
+  margin: 0;
+  color: #6b7473;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Form container */
+.buyer-form {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 34px;
+  background: #fffefa;
+  border: 1px solid #e8dfd2;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(38, 50, 56, 0.07);
+}
+
+/* Form sections */
+.buyer-requirement .registration-section {
+  margin: 0 0 30px;
+  padding: 0 0 28px;
+  border: none;
+  border-bottom: 1px solid #e9e2d8;
+}
+
+.buyer-requirement .registration-section h3 {
+  margin: 0 0 23px;
+  color: #263238;
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* Two-column fields */
+.buyer-requirement .registration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 26px;
+  width: 100%;
+}
+
+/* Labels */
+.buyer-requirement .registration-section > label,
+.buyer-requirement .registration-grid > label {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 22px;
+  color: #354448;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.buyer-requirement .registration-grid > label {
+  margin-bottom: 0;
+}
+
+/* Inputs and dropdowns */
+.buyer-requirement input:not([type="file"]),
+.buyer-requirement select,
+.buyer-requirement textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 9px;
+  padding: 13px 14px;
+  border: 1px solid #d9d2c7;
+  border-radius: 9px;
+  background: #fff;
+  color: #263238;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.buyer-requirement input:not([type="file"]),
+.buyer-requirement select {
+  min-height: 47px;
+}
+
+.buyer-requirement textarea {
+  min-height: 125px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.buyer-requirement input::placeholder,
+.buyer-requirement textarea::placeholder {
+  color: #a0a5a2;
+}
+
+.buyer-requirement input:focus,
+.buyer-requirement select:focus,
+.buyer-requirement textarea:focus {
+  border-color: #167c78;
+  box-shadow: 0 0 0 3px rgba(22, 124, 120, 0.12);
+}
+
+/* Drawing upload */
+.buyer-requirement input[type="file"] {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  border: 1px dashed #c9b9a7;
+  border-radius: 9px;
+  background: #faf7f1;
+  color: #53605e;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+}
+
+.buyer-requirement small {
+  display: block;
+  margin-top: 8px;
+  color: #78817f;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.buyer-requirement p {
+  overflow-wrap: anywhere;
+}
+
+/* Submit button */
+.buyer-requirement .registration-submit {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #b9613f;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.buyer-requirement .registration-submit:hover {
+  background: #9f4d31;
+  transform: translateY(-1px);
+}
+
+.buyer-requirement .registration-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Submission messages */
+.buyer-requirement .registration-message {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.buyer-requirement .registration-message.success {
+  background: #e8f4ed;
+  color: #24623c;
+}
+
+.buyer-requirement .registration-message.error {
+  background: #fff0eb;
+  color: #a33d28;
+}
+
+/* Mobile responsive design */
+@media (max-width: 650px) {
+  .buyer-requirement {
+    padding: 28px 15px 45px;
+  }
+
+  .buyer-form {
+    padding: 23px 17px;
+    border-radius: 13px;
+  }
+
+  .buyer-requirement .registration-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .buyer-heading h2 {
+    font-size: 27px;
+  }
+
+  .buyer-requirement .registration-section h3 {
+    font-size: 17px;
+  }
+}
+
