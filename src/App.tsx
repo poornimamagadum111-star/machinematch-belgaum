@@ -107,6 +107,8 @@ function App() {
       </header>
 
       <main>
+        <h2>Jenkins Automation Test Successful!</h2>
+
         <section className="hero">
           <div className="hero-copy">
             <span className="eyebrow">
